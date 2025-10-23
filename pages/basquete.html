@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+        <title>Basquete de dev</title>
+        <meta name="description" content="projeto para a expotec feito pelo 2° DS da ETEC Raposo">
+
+       <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a1128, #1a1f3a, #001f3f);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 12, 41, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .studio-name {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ff6b35;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 30px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(247, 147, 30, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: gradient 3s linear infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: #b0b0b0;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px rgba(255, 107, 53, 0.8);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            margin: 0 auto 50px;
+            border-radius: 2px;
+        }
+
+        /* Sobre Section */
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .sobre-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+
+        .sobre-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(247, 147, 30, 0.2));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Jogos Section */
+        .jogos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .game-card {
+            background: rgba(30, 30, 60, 0.5);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+      
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #ff6b35, #ff8c42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            position: relative;
+            overflow: hidden;
+        }
+
+          .game-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;   /* mostra toda a imagem sem cortar */
+            display: block;
+        }
+
+        .game-card:nth-child(2) .game-image {
+            background: linear-gradient(135deg, #e63946, #f1faee);
+        }
+
+        .game-card:nth-child(3) .game-image {
+            background: linear-gradient(135deg, #2a9d8f, #264653);
+        }
+
+        .game-info {
+            padding: 30px;
+        }
+
+        .game-info h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ff6b35;
+            font-weight: 600;
+        }
+
+        .game-info p {
+            color: #b0b0b0;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .game-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: #ff6b35;
+            text-decoration: none;
+            border: 2px solid #ff6b35;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .game-button:hover {
+            background: #ff6b35;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Contato Section */
+        .contato-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contato-info {
+            padding: 40px;
+            background: rgba(30, 30, 60, 0.5);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .contato-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+
+        .contato-info p {
+            color: #b0b0b0;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: rgba(255, 107, 53, 0.1);
+            color: #ff6b35;
+            text-decoration: none;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #ff6b35;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+        }
+
+        form {
+            padding: 40px;
+            background: rgba(30, 30, 60, 0.5);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(15, 12, 41, 0.8);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 10px;
+            color: #e0e0e0;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 12, 41, 0.95);
+            padding: 50px 30px 30px;
+            border-top: 2px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 30px;
+        }
+
+        .footer-about h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .footer-about p {
+            color: #b0b0b0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+            color: #b0b0b0;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .sobre-content,
+            .contato-container,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .jogos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+            
+    </head>
+    <body>
+         <header>
+            <div class="header-container">
+                <div class="logo-section">
+                    <div class="logo">🏀</div>
+                    <span class="studio-name">Basquete de Dev</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#sobre">InterETECs</a></li>
+                        <li><a href="#time">Time</a></li>
+                        <li><a href="#Peneiras">Peneiras e jogos</a></li>
+                        <li><a href="#videos">Home</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <!--sobre o maior evento da ETEC-->
+
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>O Basquete da ETEC Raposo</h1>
+                    <p>Conheça o time, os movimentos e as jogadas que fazem história no InterETEC!</p>
+                    <a href="#time" class="cta-button">Ver Time</a>
+                </div>
+            </section>
+
+            <section id="sobre">
+                <h2>InterETECs</h2>
+                <div class="section-divider"></div>
+                <p>O maior evento de todas as ETECs! <br> Todas as ETECs se reunem para competir em busca de ser a Melhor nos esportes como volei, futebol, hendboll e, o principal, Basquete!</p>
+                <p>Normalmente o evento dura três domingos com várias fases e etapas das modalidades. Durante o evento podem ser encontradas atrações de percerias e espaços de feiras para alimentação.</p>
+            </section>
+                <!--Time da Etec de baska-->
+
+                <!--Cartão do Nicolas-->
+            <section id="time">
+                <h2>Time da Raposo</h2>
+                <div class="section-divider"></div>
+                <div class="jogos-grid">
+                    <div class="game-card">
+                     <div class="game-image"><img src="../images/Nicolas.jpg" alt="Nicolas"></div>
+                        <div class="game-info">
+                             <h3>Nicolas</h3>
+                             <p>Pivô - 1° DS<br> Idade: 16 <br> "Quando eu entro em quadra eu sempre procuro jogar da melhor forma possível, jogando com consciência, mas sempre testando técnicas novas para não ficar sempre na mesmice. Acho que o mais importante é sempre jogar com consciência, caso contrário posso acabar prejudicando o time"</p>
+                         </div>
+                    </div>
+                
+
+                <!--Cartão do Samuel-->
+                
+                
+                    <div class="game-card">
+                     <div class="game-image">🏀</div>
+                        <div class="game-info">
+                             <h3>Samuel</h3>
+                             <p>Ala armador - 2° QUI<br> Idade: 16 anos <br> "Enquanto estou jogando, tento ler o jogo, e perceber como cada jogador está jogando em quadra. Com isso, posso exercer minha função da melhor  maneira possível, e ajudando a coordenar o time. <br>
+                             A paciência é o segredo para uma boa partida"</p>
+                         </div>
+                    </div>
+                
+
+                <!--Cartão do capitão Mazur-->
+                  
+               
+                    <div class="game-card">
+                     <div class="game-image"><img src="../images/Capitao_Mazur.jpg" alt="foto do capitão"></div>
+                        <div class="game-info">
+                             <h3>Mazur(Coquinho)</h3>
+                             <p>Armador - 3° DS<br> Idade: 17 anos <br> Mensagem: "A minha missão não é organizar uma equipe, mas liderar um time. Com frieza e muito esforço cumpro o papel de levar os meus jogadores a sua melhor versão. Fui designado para um objetivo e vou cumpri-lo sem deixar de aproveitar a vida."</p>
+                         </div>
+                    </div>
+              
+
+                <!--Victo Souza-->
+                 
+                
+                    <div class="game-card">
+                     <div class="game-image"><img src="../images/Victor_2.jpg" alt="Victor"></div>
+                        <div class="game-info">
+                             <h3>Victor Souza</h3>
+                             <p>Armador - 2° QUI<br> Idade: 16 anos <br> Mensagem: "Esse e o jogo que sempre gostei de jogar, mesmo sendo baixo eu sempre gostei mais da posição de pivô porém me adaptei agora tentando aprimorar sempre mais meus dribles e passes pra ajudar meus parceiros a pontuar e não eu"</p>
+                         </div>
+                    </div>
+               
+
+                
+               
+                    <div class="game-card">
+                     <div class="game-image"><img src="" alt=""></div>
+                        <div class="game-info">
+                             <h3>Daniel Gonçalves</h3>
+                             <p>Ala/Pivô - 3° QUI<br> Idade:19 anos <br> Mensagem: "vitória é só questão de tempo — e o tempo joga ao meu favor."</p>
+                         </div>
+                    </div>
+                </div>
+
+            </section>
+            <!--Movimento e regras básicas do baska-->
+            <section>
+                <h2 id="Peneiras">Peneiras e jogos</h2>
+
+                <p>Para entrar nesse time não é nada fácil, todo ano temos um processo de seleção dos novos jogadores, e junto com esse processo temos dois novos capitães que organiza a forma de avaliar os novos jogadores, ficando de forma indefinida os requisitos específicos que seram avaliados pelos dois capitões do time.</p>
+                <p>Depois de conquistar o seu lugar no time é que as coisas começam a esquentar! <br> os treinos semanais começam e alguns rachas são marcados entre os alunos da ETEC e entre ETECs, muitas vezes sendo acompanhados de torcidas organizadas de cada ETEC fazendo com que um racha vire um grande show para todos!</p>
+            </section>
+           
+           
+        </main>
+        <footer>
+            <p> &copy;Todos os direitos reservados <br>
+            feito por Renan <br> recado: aproveitem o sono do vocês. </p>
+        </footer>
+    </body>
+</html>
+
+<!--59:08-->
+<!--coisas para colocar no código: Interetecs!, NBA, vídeo de jogadas, Time da Etec, regras/movimentos, -->

@@ -1,0 +1,384 @@
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Corinthians Expotec</title>
+    <meta name="description"
+        content="Site sobre o Sport Club Corinthians Paulista: história, elenco, títulos e notícias.">
+    <style>
+        /*Cores principais do site*/
+        :root {
+            --preto: #000000;
+            --branco: #ffffff;
+            --cinza: #ffffff;
+            --accent: #efefef;
+            --vermelho: #ffffff;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            color: var(--preto);
+            background: var(--cinza);
+            line-height: 1.5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        header {
+            background: linear-gradient(180deg, var(--preto), #222);
+            color: var(--branco);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            text-align: center;
+            padding: 0rem 0;
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 2.5rem;
+            letter-spacing: 2px; /* espaçamento entre letras */
+            text-transform: uppercase; /* tudo em maiúsculas */
+        }
+
+        .menu {
+            gap: 8px;
+            padding: 0.5rem 0;
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem 0;
+        }
+
+        section {
+            background: var(--branco);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            padding: 1rem;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid #eee;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: var(--branco);
+            text-align: center;
+            padding: 1.25rem 0;
+        }
+
+        /* BOTÕES BLOB */
+        .blob-btn {
+            position: relative;
+            display: inline-block;
+            padding: 12px 30px;
+            text-transform: uppercase;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: color 0.5s;
+        }
+
+        .blob-btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--vermelho);
+            border-radius: 30px;
+            z-index: 1;
+        }
+
+        .blob-btn__inner {
+            z-index: -1;
+            overflow: hidden;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            background: var(--preto);
+        }
+
+        .blob-btn__blobs {
+            position: relative;
+            display: block;
+            height: 100%;
+            filter: url('#goo');
+        }
+
+        .blob-btn__blob {
+            position: absolute;
+            top: 2px;
+            width: 25%;
+            height: 100%;
+            background: var(--vermelho);
+            border-radius: 100%;
+            transform: translate3d(0, 150%, 0) scale(1.4);
+            transition: transform 0.45s;
+        }
+
+        .blob-btn__blob:nth-child(1) {
+            left: 0%;
+            transition-delay: 0s;
+        }
+
+        .blob-btn__blob:nth-child(2) {
+            left: 25%;
+            transition-delay: 0.08s;
+        }
+
+        .blob-btn__blob:nth-child(3) {
+            left: 50%;
+            transition-delay: 0.16s;
+        }
+
+        .blob-btn__blob:nth-child(4) {
+            left: 75%;
+            transition-delay: 0.24s;
+        }
+
+        .blob-btn:hover .blob-btn__blob {
+            transform: translateZ(0) scale(1.4);
+        }
+
+        .blob-btn:hover {
+            color: #000;
+        }
+
+        /* ===== MOBILE ===== */
+        .burger {
+            display: none;
+            background: none;
+            border: 0;
+            color: var(--branco);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        @media(max-width:800px) {
+            nav {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .menu {
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: #111;
+                padding: 1rem;
+                flex-direction: column;
+                display: none;
+            }
+
+            .menu.show {
+                display: flex;
+            }
+
+            .burger {
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!--Menu/cabeçalho-->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="brand">Corinthians</div>
+                <button class="burger" id="burger">☰</button>
+                <div class="menu" id="main-menu">
+                    <a href="#home" class="blob-btn">
+                        Início
+                        <span class="blob-btn__inner"><span class="blob-btn__blobs">
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                            </span></span>
+                    </a>
+                    <a href="#historia" class="blob-btn">
+                        História
+                        <span class="blob-btn__inner"><span class="blob-btn__blobs">
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                            </span></span>
+                    </a>
+                    <a href="#elenco" class="blob-btn">
+                        Elenco
+                        <span class="blob-btn__inner"><span class="blob-btn__blobs">
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                            </span></span>
+                    </a>
+                    <a href="#titulos" class="blob-btn">
+                        Títulos
+                        <span class="blob-btn__inner"><span class="blob-btn__blobs">
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                            </span></span>
+                    </a>
+                    <a href="#noticias" class="blob-btn">
+                        Notícias
+                        <span class="blob-btn__inner"><span class="blob-btn__blobs">
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                                <span class="blob-btn__blob"></span><span class="blob-btn__blob"></span>
+                            </span></span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Filtro SVG do efeito "Goo" dos botões-->
+        <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+            <defs>
+                <filter id="goo">
+                    <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="10"></feGaussianBlur>
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 21 -7" result="goo"></feColorMatrix>
+                    <feBlend in2="goo" in="SourceGraphic" result="mix"></feBlend>
+                </filter>
+            </defs>
+        </svg>
+    </header>
+    <!--Seções do site-->
+    <main>
+        <section id="home" class="container">
+            <h1>Bem-vindo(a)</h1>
+            <p>Fã-site com informações sobre o Timão. Use o menu para navegar pelas seções.</p>
+        </section>
+
+        <div class="container">
+            <section id="historia">
+                <h2>História</h2>
+                <p>O Sport Club Corinthians Paulista foi fundado em <strong>1º de setembro de 1910</strong> no bairro do
+                    Bom Retiro, São Paulo, inspirado pelo time inglês Corinthian FC.</p>
+            </section>
+
+            <section id="elenco">
+                <h2>Elenco Atual (2025)</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Goleiros</h3>
+                        <ul>
+                            <li>Hugo Souza</li>
+                            <li>Felipe Longo</li>
+                            <li>Matheus Donelli</li>
+                            <li>Kauê Camargo</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Laterais</h3>
+                        <ul>
+                            <li>Matheus Bidu</li>
+                            <li>Fabrizio Angileri</li>
+                            <li>Diego Palacios</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Zagueiros</h3>
+                        <ul>
+                            <li>Félix Torres</li>
+                            <li>Cacá</li>
+                            <li>Gustavo Henrique</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Meio-campistas / Volantes</h3>
+                        <ul>
+                            <li>José Martínez</li>
+                            <li>Maycon</li>
+                            <li>Breno Bidon</li>
+                            <li>Charles</li>
+                            <li>Rodrigo Garoo</li>
+                            <li>André Carrilo</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Atacantes</h3>
+                        <ul>
+                            <li>Yuri Alberto</li>
+                            <li>Romero</li>
+                            <li>Memphis Depay</li>
+                            <li>Kayke</li>
+                            <li>Gui Negão</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="titulos">
+                <h2>Títulos Principais</h2>
+                <ul>
+                    <li>Copa Libertadores da América: 1 (2012)</li>
+                    <li>Mundial de Clubes FIFA: 2 (2000, 2012)</li>
+                    <li>Campeonato Brasileiro Série A: 7 (1990, 1998, 1999, 2005, 2011, 2015, 2017)</li>
+                    <li>Copa do Brasil: 3 (1995, 2002, 2009)</li>
+                    <li>Campeonato Paulista: 31 (último em 2025)</li>
+                </ul>
+            </section>
+
+            <section id="noticias">
+                <h2>Notícias Recentes</h2>
+                <article class="card">
+                    <h3>Corinthians vence o clássico e sobe na tabela</h3>
+                    <p>O Timão venceu o Palmeiras por 2x1 na Neo Química Arena e subiu posições no Brasileirão 2025.</p>
+                </article>
+            </section>
+        </div>
+    </main>
+    <!--Rodapé-->
+    <footer>
+        <p>&copy; <span id="year"></span> EXPOTEC RAPASO TAVARES — Segundo DS. Todos os direitos reservados.</p>
+    </footer>
+    <!--JavaScript-->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const burger = document.getElementById('burger');
+        const menu = document.getElementById('main-menu');
+        burger.addEventListener('click', () => { menu.classList.toggle('show'); });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automobilismo</title>
+  <link rel="icon" type="image/png" href="https://images.seeklogo.com/logo-png/46/2/gran-turismo-logo-png_seeklogo-462651.png">
+  <style>
+
+    body {
+        font-family: Arial, sans-serif; /* */
+        background: #f0f0f0; /* cor de fundo clara */
+        display: flex; 
+        flex-direction: column;
+        align-items: center;
+        /*Em baixo remove as margens e os espaçamentos padrões do navegador */
+        /*Site vai ocupar 100% da tela */
+        padding: 20px;
+        margin: 0;
+        padding: 0;
+        height: 100%;
+    }
+
+    h1 {
+        color: #333; /* cor do título */
+    }
+
+    /* Botão */
+    button {
+        padding: 10px 20px;
+        margin: 10px 0;
+        background: #ff0000; 
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: #655f5f; /* azul mais escuro ao passar o mouse */
+    }
+
+    /* CARD DO PNEU */
+
+    .container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Estilo geral dos cards */
+  .card {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgb(247, 0, 0); /* sombra, tipo led ao redor */
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  /* Imagem do pneu */
+  .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Informações escondidas */
+  .info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 0, 0, 0.723); /* FUNDO que aparece ao passar com mouse */ 
+    color: #fff;
+    padding: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    height: 100%;
+    text-align: left;
+  }
+
+  /* Quando o mouse passa por cima, aparece a info */
+  .card:hover .info {
+    opacity: 1;
+  }
+
+  .info h3 {
+    color: #f1c40f;
+    margin-bottom: 10px;
+  }
+
+  .info p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .conteudo-inicial {
+  position: relative;          /* pra posicionar a linha dentro do título */
+  display: inline-block;       /* ocupa só o tamanho do texto */
+  margin: 40px auto;           /* centraliza horizontalmente */
+  font-size: 32px;
+  color: #333;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+}
+
+/* cria a linha vermelha à esquerda do texto */
+.conteudo-inicial::before {
+  content: "";
+  position: absolute;
+  left: -15px;                 /* distância da linha até o texto */
+  top: 50%;                    /* centraliza verticalmente */
+  transform: translateY(-50%);
+  width: 5px;                  /* espessura da linha */
+  height: 25px;                /* altura da linha */
+  background-color: #e60000;   /* cor da linha */
+}
+
+ .historia-automobilismo {
+  max-width: 1000px;  /* largura máxima do conteúdo */
+  margin: 0 auto;      /* centraliza horizontalmente */
+  padding: 0 40px;     /* distância das bordas esquerda e direita */
+  line-height: 1.6;    /* espaçamento entre linhas */
+}
+
+.explicacao {
+  max-width: 1000px;  /* largura máxima do conteúdo */
+  margin: 0 auto;      /* centraliza horizontalmente */
+  padding: 0 40px;     /* distância das bordas esquerda e direita */
+  line-height: 1.6;    /* espaçamento entre linhas */
+}
+
+.GT {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* espaço entre a linha e o texto */
+  font-size: 24px;
+  color: #333;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.GT::before {
+  content: "";
+  width: 5px;                  /* espessura da linha */
+  height: 25px;                /* altura da linha */
+  background-color: #e60000;   /* cor da linha */
+}
+
+
+.historia-GT {
+  max-width: 1000px;  /* largura máxima do conteúdo */
+  margin: 0 auto;      /* centraliza horizontalmente */
+  padding: 0 40px;     /* distância das bordas esquerda e direita */
+  line-height: 1.6;    /* espaçamento entre linhas */
+}
+
+.rodape {
+  background-color: #e60000; /* vermelho */
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  width: 100%; /* ponta a ponta */
+  box-shadow: 0 -2px 5px rgb(214, 6, 6);
+}
+/* VÍDEO DO COMEÇO DÁ PÁGINA */
+/* Seção hero ocupa toda a tela */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* altura igual à tela do usuário */
+    overflow: hidden;
+}
+
+/* Vídeo ou imagem de fundo */
+.background-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* cobre toda a tela */
+    z-index: -1; /* fica atrás do texto */
+}
+
+/* Conteúdo sobre o vídeo */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: white;
+    text-align: left;
+    top: 40%;
+    left: 10%;
+    transform: translateY(-50%);
+}
+
+/* Botão estilo Porsche */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 2px solid white;
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: background 0.3s;
+}
+
+/* MENU POR CIMA DO VÍDEO */
+/* ===== MENU FIXO TRANSPARENTE ===== */
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+
+    background: rgba(0, 0, 0, 0.35); /* Transparência */
+    backdrop-filter: blur(12px); /* Vidro */
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* detalhe premium */
+}
+
+/* ===== LINKS ===== */
+.menu a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    margin: 0 15px;
+    padding: 8px 16px;
+    font-family: 'Segoe UI', sans-serif;
+
+    border-radius: 6px;
+    transition: .25s ease;
+    position: relative;
+}
+
+/* ===== ANIMAÇÃO DOS BOTÕES ===== */
+.menu a:hover {
+    background: rgba(230, 0, 0, 0.6);
+    box-shadow: 0 0 8px rgba(230, 0, 0, 0.7);
+    transform: scale(1.10);
+}
+
+/* ===== LOGO ===== */
+.menu-logo img {
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-right: 60px;
+}
+
+.menu-links ul li {
+  margin-left: 20px;
+}
+
+.menu-links ul li a{
+  display: inline-block;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  text-decoration: none;
+  color: #fff;
+  transition: 0.3s ease;
+  font-weight: 500;
+}
+
+</style>
+</head>
+<body>
+        <!-- MENU -->
+<header class="menu">
+    <div class="menu-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Gran_turismo_square_series_logo_%28coloured%29.svg" style="width: 200px; height: 50px;"></div>
+<nav class="menu-links">
+  <ul>
+    <li><a href="#automobilismo">Automobilismo</a></li>
+    <li><a href="#GranTurismo">Corridas GT</a></li>
+    <li><a href="../index.html">Voltar</a></li>
+  </ul>
+</nav>
+</header>
+<!-- Seção principal com vídeo ou imagem -->
+<section class="hero">
+  <video autoplay muted loop playsinline class="background-video">
+    <source src="../audio/granturismoaudio.mp4" type="video/mp4">
+      Seu navegador não suporta vídeos em HTML5.
+    </video>
+
+  <div class="hero-content">
+    <h1 style="color: #fff;">Automobilismo</h1>
+      <a href="#conteudo" class="btn">Simulador</a>
+  </div>
+</section>
+<br><br>
+<!-- Conteúdo do site -->
+<section id="conteudo" class="conteudo">
+<h1 style="text-align: center; font-size: 32px;">Simulador de Estratégia de Corrida GT</h1>
+
+<!-- Botão para iniciar a simulação -->
+<center><button onclick="simularCorrida()">Iniciar Corrida</button></center>
+<br>
+<div class="container">
+
+  <!-- PNEU DURO -->
+  <div class="card">
+    <img src="https://tyre-assets.pirelli.com/staticfolder/Tyre/resources/img/white-parentesi.png" alt="Pneu Duro">
+    <div class="info">
+      <h3>Pneu Duro (Hard)</h3>
+      <p>Alta durabilidade<br>
+      Vantagem de 0,1 min por volta até a volta 30.<br>
+      A partir da volta 30 toma 0,4 min por volta.<br>
+      A partir da volta 40 toma 0,6 min por volta.<br>
+      Ideal para corridas longas.</p>
+    </div>
+  </div>
+
+  <!-- PNEU MÉDIO -->
+  <div class="card">
+    <img src="https://tyre-assets.pirelli.com/staticfolder/Tyre/resources/img/yellow-parentesi.png" alt="Pneu Médio">
+    <div class="info">
+      <h3>Pneu Médio (Medium)</h3>
+      <p>Equilíbrio entre desempenho e desgaste<br>
+      Vantagem de 0,3 min por volta até a volta 22.
+      A partir da volta 22 toma 0,3 min por volta.
+      A partir da volta 30 toma 0,6 min por volta.<br>
+      Ideal para estratégias balanceadas</p>
+    </div>
+  </div>
+
+  <!-- PNEU MACIO -->
+  <div class="card">
+    <img src="https://tyre-assets.pirelli.com/staticfolder/Tyre/resources/img/red-parentesi.png" alt="Pneu Macio">
+    <div class="info">
+      <h3>Pneu Macio (Soft)</h3>
+      <p>Alto desempenho<br>
+      Vantagem de 0,5 min nas primeiras 5 voltas.<br>
+      vantagem de 0,3 min da volta 6 até a volta 15.
+      A partir da volta 15 toma 0,2 min por volta.
+      A partir da volta 25 toma 0,9 min por volta.
+      Ideal para voltas rápidas e corridas curtas</p>
+    </div>
+  </div>
+</div>
+<br><br>
+<div class="explicacao">
+  <p>
+    A simulação representa uma corrida de 70 voltas em um circuito de 4,9 km, com tempo médio de volta de 1 minuto e 40 segundos. O carro tem autonomia de 31 voltas por tanque, exigindo paradas estratégicas para reabastecimento. Com o dia ensolarado, a aderência é boa, mas o desgaste dos pneus aumenta, tornando essencial equilibrar ritmo, consumo e preservação para garantir um bom desempenho até o final da prova.
+  </p>
+</div>
+<section id="automobilismo" class="automobilismo">
+<center><h3 class="conteudo-inicial">Automobilismo</h3></center>
+<br>
+<div class="historia-automobilismo">
+    <p>
+        O automobilismo começou no final do século XIX, logo depois que os primeiros carros a motor foram inventados. As primeiras corridas eram eventos locais, geralmente de estrada ou de cidade a cidade, testando a resistência dos veículos e a habilidade dos motoristas. Aos poucos, o esporte se profissionalizou, surgindo clubes de corrida e campeonatos organizados, especialmente na Europa e nos Estados Unidos.<br>
+        <br>
+        A Fórmula 1 (F1) é a categoria mais famosa e considerada o ápice do automobilismo mundial. Criada oficialmente em 1950, ela reúne carros monopostos de alta tecnologia, desenvolvidos para velocidade máxima e precisão. Cada corrida exige estratégia, habilidade do piloto e desempenho da equipe técnica. Hoje, a F1 é conhecida globalmente, atraindo milhões de fãs e patrocinadores.<br>
+        <br>
+        O Rali é uma categoria que foca em corridas em terrenos variados, como terra, neve, asfalto e lama. Diferente da F1, os carros de rali são preparados para enfrentar obstáculos e condições extremas, muitas vezes em trechos cronometrados e sem pista definida. O Rally Dakar e o World Rally Championship (WRC) são os campeonatos mais conhecidos dessa modalidade.<br>
+        <br>
+        As corridas de resistência e GT (Gran Turismo) testam a durabilidade de carros e pilotos, muitas vezes durando de 1 a 24 horas. Carros esportivos preparados, como Mercedes-AMG GT3, Porsche 911 GT3 e Ferrari 296 GT3, participam de campeonatos como a 24h de Le Mans e o GT World Challenge. Nessas corridas, a estratégia, o consumo de combustível e o desgaste dos pneus são tão importantes quanto a velocidade.<br>
+        <br>
+        O Kart é considerado a base de formação de pilotos profissionais. Com veículos menores e mais simples, o kart permite que jovens aprendam técnicas de pilotagem, corrida e reação em pistas fechadas. Muitos pilotos de Fórmula 1 começaram suas carreiras no kart, tornando-o uma etapa fundamental na trajetória de qualquer profissional do automobilismo.<br>
+    </p>
+</div>
+<br><br>
+</section>
+<section id="GranTurismo" class="GranTurismo">
+<center>
+<div class="GT">
+    <h3>Corridas GT (Gran Turismo)</h3>
+</div>
+<br><br>
+<div class="ferrari">
+    <img src="https://ferrari.scene7.com/is/image/ferrari/67b5bd66a680f800114aba88-ferrari-gt-wc-europe-2025-francorchamps-motors-land" alt="Ferrari 296GT" style="width:700px; height:380ox; display:blocl; margin:auto;">
+</div>
+</center>
+<br><br>
+<div class="historia-GT">
+    <p>
+        As corridas GT (Gran Turismo) surgiram como uma evolução das corridas de carros esportivos de rua, transformando veículos de produção em carros de alta performance preparados para competir em pistas fechadas. Elas unem velocidade, durabilidade e estratégia, sendo muito populares na Europa, América do Norte e Ásia.<br>
+        <br>
+        Diferente das corridas de Fórmula 1, os carros GT são baseados em modelos esportivos já existentes, como o Porsche 911 GT3, Ferrari 296 GT3 ou Mercedes-AMG GT3, mas recebem modificações para segurança, aerodinâmica e desempenho. Cada equipe busca equilibrar potência, aderência e confiabilidade do carro para durar toda a corrida.<br>
+        <br>
+        Um dos elementos mais importantes das corridas GT é a estratégia de pit stop. Durante corridas que podem durar de 1 a 24 horas, as equipes precisam calcular quando trocar pneus, reabastecer combustível e, em algumas provas, trocar de piloto. Pequenas decisões nesse momento podem determinar a vitória ou a derrota, tornando o esporte extremamente tático.
+        <br>
+        Existem diversos campeonatos GT pelo mundo. Entre os mais conhecidos estão o GT World Challenge, o Blancpain GT Series, o IMSA WeatherTech SportsCar Championship e a lendária 24 Horas de Le Mans. Cada campeonato tem suas regras, pistas e durações, mas todos compartilham a mesma essência: combinar velocidade, resistência e inteligência estratégica.<br>
+        <br>
+        Além da estratégia e resistência, as corridas GT também são conhecidas pelo alto nível de competição entre equipes e pilotos. Diferente de corridas curtas, onde a velocidade pura domina, aqui é necessário gerenciar desgaste de pneus, consumo de combustível e ritmo de prova, mantendo consistência do começo ao fim.<br>
+        <br>
+        As corridas GT não só desafiam pilotos e engenheiros, mas também encantam os fãs com carros belíssimos, ultrapassagens emocionantes e estratégias que podem mudar a classificação a qualquer momento. É uma modalidade que une tecnologia, beleza e adrenalina de forma única.<br>
+    </p>
+</div>
+</section>
+</section>
+<br><br>
+<footer class="rodape">
+        <div class="conteudo-rodape">
+            <p>&copy; EXPOTEC RAPOSO TAVARES 2025 - Segundo DS, Todos os direitos reservados</p>
+    </div>
+</footer>
+
+<script>
+/* Recupera os resultados salvos na sessão ou cria um array vazio */
+let tentativas = JSON.parse(sessionStorage.getItem('tentativas')) || [];
+
+let corrida = 70; // voltas
+let tempodevolta = 1.40; // tempo de volta médio em minutos;
+let circuito = 4.9; // km
+let autonomiaporvolta = 31; // voltas
+let paradacompleta = 1; // min
+let paradapneu = 0.22; // min
+let aquecerpneu = 0.4 // min perdidos na volta de aquecimento do pneu
+let paradasobrigatorias = 2; // 2 paradas por conta da gasosa
+let parada1 = 31; // volta 31 parar sn sem gasosa
+let parada2 = 62; // volta 62 parar sem gasosa
+
+/* PNEU MACIO */
+let vantagem5voltas = 0.5; // 5 décimos
+let vantagemMacio = 0.3; // 3 décimos até volta 15
+let macioqueda = 0.2; // 2 décimos a partir da volta 15 até a 25
+let maciofim = 0.9; // 9 décimos a partir da volta 25
+
+/* PNEU DURO */
+let vantagemduro = 0.1; // 1 décimo 
+let duroqueda = 0.4; // 4 décimos a partir da volta 30
+let durofim = 0.6; // 6 décimos a partir da volta 40
+
+/* PNEU MÉDIO */
+let vantagemedio = 0.3; // 3 décimos
+let medioqueda = 0.3; // 3 décimos a partir da volta 22
+let mediofim = 0.6; // 6 décimos a partir da volta 30
+
+/* ------------------------------------------------------- */
+let corridaatéparada1 = null;
+let corridaatéparada2 = null;
+let corridaposparada2 = null;
+let tempoperdidoparada = null;
+let tempoperdidoparadapneu = null;
+let tempofinal = null;
+
+/* Função principal da corrida */
+function simularCorrida() {
+    let pneu = prompt("Qual pneu você gostaria de começar a corrida? (Macio, Médio ou Duro)").toLowerCase();
+
+    if (pneu == "duro") {
+        alert("Pneu duro selecionado"); // COMEÇO DA CORRIDA --------------------------------------- PNEU DURO
+        corridaatéparada1 = ((tempodevolta - vantagemduro) * 30) + (tempodevolta + duroqueda);
+        tempoperdidoparada = (paradacompleta + (tempodevolta + aquecerpneu));
+        alert("Tempo gasto até a primeira parada: " + corridaatéparada1.toFixed(2) + " minutos.");
+        alert("Chegou a hora da primeira parada.");
+
+        let pneu2 = prompt("Qual pneu você gostaria de colocar agr? (Macio, Médio ou Duro)").toLowerCase();
+        if (pneu2 == "duro") {
+            alert("Pneu duro selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagemduro) * 29) + (tempodevolta + duroqueda) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else if (pneu2 == "médio" || pneu2 == "medio") {
+            alert("Pneu médio selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagemedio) * 22) + ((tempodevolta + medioqueda) * 8) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else {
+            alert("Pneu macio selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagem5voltas) * 5) + ((tempodevolta - vantagemMacio) * 10) + ((tempodevolta + macioqueda) * 10) + ((tempodevolta + maciofim) * 5) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        }
+        alert("Tempo gasto até a segunda parada: " + corridaatéparada2.toFixed(2) + " minutos.");
+        alert("Tempo de corrida até agora: "+((corridaatéparada1+corridaatéparada2)+tempoperdidoparada).toFixed(2)+" minutos.");
+        alert("Chegou a hora da segunda parada.");
+
+        let pneu3 = prompt("Qual pneu você gostaria de colocar agora? (Macio, Médio ou Duro)").toLowerCase();
+        if (pneu3 == "duro") {
+            alert("Pneu duro selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemduro) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else if (pneu3 == "médio" || pneu3 == "medio") {
+            alert("Pneu médio selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemedio) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else {
+            alert("Pneu macio selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemMacio) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        }
+
+        let tempoFinal = ((corridaatéparada1 + corridaatéparada2 + corridaposparada2) + (tempoperdidoparada * 2)).toFixed(2);
+        alert("Tempo gasto até o final da corrida: "+corridaposparada2.toFixed(2)+" minutos.");
+        alert("Tempo final da corrida: " + tempoFinal + " minutos. Equivalente a "+(tempoFinal/60).toFixed(2)+" horas.");
+
+    // ------------------------------------------------------- BLOCO DO PNEU MÉDIO, SELEÇÃO DE PNEU INICIAL -----------------------------
+
+    } else if (pneu == "médio" || pneu == "medio") {
+        alert("Pneu médio selecionado"); // COMEÇO DA CORRIDA
+        corridaatéparada1 = ((tempodevolta - vantagemedio) * 22) + ((tempodevolta + medioqueda) * 9);
+        tempoperdidoparada = (paradacompleta + (tempodevolta + aquecerpneu));
+        alert("Tempo gasto até a primeira parada: " + corridaatéparada1.toFixed(2) + " minutos.");
+        alert("Chegou a hora da primeira parada.");
+
+        let pneu2 = prompt("Qual pneu você gostaria de colocar agr? (Macio, Médio ou Duro)").toLowerCase();
+        if (pneu2 == "duro") {
+            alert("Pneu duro selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagemduro) * 29) + (tempodevolta + duroqueda) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else if (pneu2 == "médio" || pneu2 == "medio") {
+            alert("Pneu médio selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagemedio) * 22) + ((tempodevolta + medioqueda) * 8) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else {
+            alert("Pneu macio selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagem5voltas) * 5) + ((tempodevolta - vantagemMacio) * 10) + ((tempodevolta + macioqueda) * 10) + ((tempodevolta + maciofim) * 5) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        }
+
+        alert("Tempo gasto até a segunda parada: " + corridaatéparada2.toFixed(2) + " minutos.");
+        alert("Tempo de corrida até agora: "+((corridaatéparada1+corridaatéparada2)+tempoperdidoparada).toFixed(2)+" minutos.");
+        alert("Chegou a hora da segunda parada.");
+
+        let pneu3 = prompt("Qual pneu você gostaria de colocar agora? (Macio, Médio ou Duro)").toLowerCase();
+        if (pneu3 == "duro") {
+            alert("Pneu duro selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemduro) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else if (pneu3 == "médio" || pneu3 == "medio") {
+            alert("Pneu médio selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemedio) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else {
+            alert("Pneu macio selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemMacio) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        }
+
+        let tempoFinal = ((corridaatéparada1 + corridaatéparada2 + corridaposparada2) + (tempoperdidoparada * 2)).toFixed(2);
+        alert("Tempo gasto até o final da corrida: "+corridaposparada2.toFixed(2)+" minutos.");
+        alert("Tempo final da corrida: " + tempoFinal + " minutos. Equivalente a "+(tempoFinal/60).toFixed(2)+" horas.");
+
+    // ------------------------------------------------------- BLOCO DO PNEU MACIO, SELEÇÃO DE PNEU INICIAL -----------------------------
+    } else { 
+        alert("Pneu macio selecionado"); // COMEÇO DA CORRIDA
+        corridaatéparada1 = ((tempodevolta - vantagem5voltas) * 5) + ((tempodevolta - vantagemMacio) * 10) + ((tempodevolta + macioqueda) * 10) + ((tempodevolta + maciofim) * 5);
+        tempoperdidoparada = (paradacompleta + (tempodevolta + aquecerpneu));
+        alert("Tempo gasto até a primeira parada: " + corridaatéparada1.toFixed(2) + " minutos.");
+        alert("Chegou a hora da primeira parada.");
+
+        let pneu2 = prompt("Qual pneu você gostaria de colocar agr? (Macio, Médio ou Duro)").toLowerCase();
+        if (pneu2 == "duro") {
+            alert("Pneu duro selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagemduro) * 29) + (tempodevolta + duroqueda) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else if (pneu2 == "médio" || pneu2 == "medio") {
+            alert("Pneu médio selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagemedio) * 22) + ((tempodevolta + medioqueda) * 8) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else {
+            alert("Pneu macio selecionado");
+            corridaatéparada2 = ((tempodevolta - vantagem5voltas) * 5) + ((tempodevolta - vantagemMacio) * 10) + ((tempodevolta + macioqueda) * 10) + ((tempodevolta + maciofim) * 5) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        }
+        alert("Tempo gasto até a segunda parada: " + corridaatéparada2.toFixed(2) + " minutos.");
+        alert("Tempo de corrida até agora: "+((corridaatéparada1+corridaatéparada2)+tempoperdidoparada).toFixed(2)+" minutos.");
+        alert("Chegou a hora da segunda parada.");
+
+        let pneu3 = prompt("Qual pneu você gostaria de colocar agora? (Macio, Médio ou Duro)").toLowerCase();
+        if (pneu3 == "duro") {
+            alert("Pneu duro selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemduro) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else if (pneu3 == "médio" || pneu3 == "medio") {
+            alert("Pneu médio selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemedio) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        } else {
+            alert("Pneu macio selecionado");
+            corridaposparada2 = ((tempodevolta - vantagemMacio) * 9) + (tempodevolta + aquecerpneu);
+            alert("Tempo total de volta + parada = " + tempoperdidoparada.toFixed(2) + " minutos.");
+            alert("Nessa volta você perdeu: " + (tempodevolta + aquecerpneu).toFixed(2) + " minutos.");
+        }
+
+        let tempoFinal = ((corridaatéparada1 + corridaatéparada2 + corridaposparada2) + (tempoperdidoparada * 2)).toFixed(2);
+        alert("Tempo gasto até o final da corrida: "+corridaposparada2.toFixed(2)+" minutos.");
+        alert("Tempo final da corrida: " + tempoFinal + " minutos. Equivalente a "+(tempoFinal/60).toFixed(2)+" horas.");
+    }
+}
+
+</script>
+
+</body>
+</html>

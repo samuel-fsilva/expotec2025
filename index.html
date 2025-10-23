@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaPixel Games - Estúdio de Jogos Esportivos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #0a1128, #1a1f3a, #001f3f);
+        color: #e0e0e0;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Header */
+      header {
+        background: rgba(15, 12, 41, 0.95);
+        backdrop-filter: blur(10px);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(255, 107, 53, 0.1);
+      }
+
+      .header-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #ff6b35, #f7931e);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 24px;
+        color: #fff;
+        box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+      }
+
+      .studio-name {
+        font-size: 24px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #ff6b35, #f7931e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 35px;
+      }
+
+      nav a {
+        color: #e0e0e0;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 16px;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background: linear-gradient(90deg, #ff6b35, #f7931e);
+        transition: width 0.3s ease;
+      }
+
+      nav a:hover {
+        color: #ff6b35;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 120px 30px 60px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 20% 50%,
+            rgba(255, 107, 53, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(247, 147, 30, 0.1) 0%,
+            transparent 50%
+          );
+        pointer-events: none;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero h1 {
+        font-size: 64px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #ff6b35, #f7931e, #ff6b35);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        background-size: 200% auto;
+        animation: gradient 3s linear infinite;
+      }
+
+      @keyframes gradient {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      .hero p {
+        font-size: 20px;
+        margin-bottom: 40px;
+        color: #b0b0b0;
+        font-weight: 300;
+      }
+
+      .cta-button {
+        display: inline-block;
+        padding: 18px 50px;
+        background: linear-gradient(135deg, #ff6b35, #f7931e);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 18px;
+        box-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: left 0.5s ease;
+      }
+
+      .cta-button:hover::before {
+        left: 100%;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 40px rgba(255, 107, 53, 0.8);
+      }
+
+      /* Sections */
+      section {
+        padding: 80px 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h2 {
+        font-size: 42px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #ff6b35, #f7931e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .section-divider {
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #ff6b35, #f7931e);
+        margin: 0 auto 50px;
+        border-radius: 2px;
+      }
+
+      /* Sobre Section */
+      .sobre-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+      }
+
+      .sobre-text p {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #b0b0b0;
+        margin-bottom: 20px;
+      }
+
+      .sobre-image {
+        width: 100%;
+        height: 400px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 107, 53, 0.2),
+          rgba(247, 147, 30, 0.2)
+        );
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+        border: 2px solid rgba(255, 107, 53, 0.3);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Jogos Section */
+      .jogos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+      }
+
+      .game-card {
+        background: rgba(30, 30, 60, 0.5);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 2px solid rgba(255, 107, 53, 0.2);
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .game-card:hover {
+        transform: translateY(-10px);
+        border-color: #ff6b35;
+        box-shadow: 0 15px 40px rgba(255, 107, 53, 0.4);
+      }
+
+      .game-image {
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(135deg, #ff6b35, #ff8c42);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 72px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .game-card:nth-child(2) .game-image {
+        background: linear-gradient(135deg, #e63946, #f1faee);
+      }
+
+      .game-card:nth-child(3) .game-image {
+        background: linear-gradient(135deg, #2a9d8f, #264653);
+      }
+
+      .game-info {
+        padding: 30px;
+      }
+
+      .game-info h3 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        color: #ff6b35;
+        font-weight: 600;
+      }
+
+      .game-info p {
+        color: #b0b0b0;
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .game-button {
+        display: inline-block;
+        padding: 12px 30px;
+        background: transparent;
+        color: #ff6b35;
+        text-decoration: none;
+        border: 2px solid #ff6b35;
+        border-radius: 25px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .game-button:hover {
+        background: #ff6b35;
+        color: #fff;
+        box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+      }
+
+      /* Contato Section */
+      .contato-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: start;
+      }
+
+      .contato-info {
+        padding: 40px;
+        background: rgba(30, 30, 60, 0.5);
+        border-radius: 20px;
+        border: 2px solid rgba(255, 107, 53, 0.2);
+      }
+
+      .contato-info h3 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #ff6b35;
+      }
+
+      .contato-info p {
+        color: #b0b0b0;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .social-link {
+        display: inline-block;
+        padding: 12px 24px;
+        background: rgba(255, 107, 53, 0.1);
+        color: #ff6b35;
+        text-decoration: none;
+        border-radius: 25px;
+        border: 2px solid rgba(255, 107, 53, 0.3);
+        font-weight: 500;
+        transition: all 0.3s ease;
+      }
+
+      .social-link:hover {
+        background: #ff6b35;
+        color: #fff;
+        box-shadow: 0 0 20px rgba(255, 107, 53, 0.6);
+      }
+
+      form {
+        padding: 40px;
+        background: rgba(30, 30, 60, 0.5);
+        border-radius: 20px;
+        border: 2px solid rgba(255, 107, 53, 0.2);
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 10px;
+        color: #e0e0e0;
+        font-weight: 500;
+        font-size: 15px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 15px;
+        background: rgba(15, 12, 41, 0.8);
+        border: 2px solid rgba(255, 107, 53, 0.3);
+        border-radius: 10px;
+        color: #e0e0e0;
+        font-size: 16px;
+        font-family: "Poppins", sans-serif;
+        transition: all 0.3s ease;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #ff6b35;
+        box-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 150px;
+      }
+
+      .submit-button {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #ff6b35, #f7931e);
+        color: #fff;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .submit-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.5);
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(15, 12, 41, 0.95);
+        padding: 50px 30px 30px;
+        border-top: 2px solid rgba(255, 107, 53, 0.2);
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 50px;
+        margin-bottom: 30px;
+      }
+
+      .footer-about h4 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: #ff6b35;
+      }
+
+      .footer-about p {
+        color: #b0b0b0;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .footer-links h4 {
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #ff6b35;
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 10px;
+      }
+
+      .footer-links a {
+        color: #b0b0b0;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s ease;
+      }
+
+      .footer-links a:hover {
+        color: #ff6b35;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 107, 53, 0.1);
+        color: #b0b0b0;
+        font-size: 14px;
+      }
+
+      #pages-menu {
+        width: 100vw;
+        height: 50px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .pages-links {
+        margin-left: auto;
+        margin-right: auto;
+        color: white;
+        transition: color 0.3s ease;
+      }
+
+      .pages-links:hover {
+        color: #ff6b35;
+      }
+      #pages-options {
+        transition: color 0.3s ease;
+      }
+      #pages-options:hover {
+        color: #ff6b35;
+      }
+      /* Responsive */
+      @media (max-width: 768px) {
+        .header-container {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        nav ul {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        .hero h1 {
+          font-size: 40px;
+        }
+
+        .hero p {
+          font-size: 16px;
+        }
+
+        .sobre-content,
+        .contato-container,
+        .footer-container {
+          grid-template-columns: 1fr;
+        }
+
+        .jogos-grid {
+          grid-template-columns: 1fr;
+        }
+
+        h2 {
+          font-size: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header id="header">
+      <div class="header-container">
+        <div class="logo-section">
+          <div class="logo">NP</div>
+          <div class="studio-name">NovaPixel Games</div>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#jogos">Jogos</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li id="pages-options">Páginas Extras</li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Bem-vindo à NovaPixel Games</h1>
+        <p>
+          Jogos esportivos que desafiam suas habilidades e superam seus limites
+        </p>
+        <a href="#jogos" class="cta-button">Conheça Nossos Jogos</a>
+      </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section id="sobre">
+      <h2>Sobre Nós</h2>
+      <div class="section-divider"></div>
+      <div class="sobre-content">
+        <div class="sobre-text">
+          <p>
+            A NovaPixel Games é especializada em criar jogos esportivos que
+            capturam a emoção, estratégia e competitividade dos esportes reais.
+            Nossa missão é trazer a adrenalina das quadras, pistas e campos
+            diretamente para suas telas.
+          </p>
+          <p>
+            Desenvolvemos títulos que combinam jogabilidade intuitiva com
+            mecânicas desafiadoras, permitindo que jogadores de todos os níveis
+            possam se divertir enquanto aprimoram suas habilidades. Do basquete
+            ao automobilismo, cada jogo é projetado para proporcionar
+            experiências autênticas e empolgantes.
+          </p>
+          <p>
+            Nossa equipe é formada por desenvolvedores apaixonados por esportes
+            e tecnologia, trabalhando incansavelmente para entregar jogos que
+            celebram o espírito competitivo e a diversão do esporte.
+          </p>
+        </div>
+        <div class="sobre-image">⚽</div>
+      </div>
+    </section>
+
+    <!-- Jogos Section -->
+    <section id="jogos">
+      <h2>Nossos Jogos</h2>
+      <div class="section-divider"></div>
+      <div class="jogos-grid">
+        <article class="game-card">
+          <div class="game-image">🏀</div>
+          <div class="game-info">
+            <h3>Hoops Champions</h3>
+            <p>
+              Domine a quadra neste simulador de basquete realista! Execute
+              jogadas estratégicas, acerte cestas de três pontos espetaculares e
+              monte seu time dos sonhos. Compete em torneios emocionantes e
+              torne-se o campeão definitivo das quadras.
+            </p>
+            <a href="pages/basquetejogo.html" class="game-button">Ver Mais</a>
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-image">🏎️</div>
+          <div class="game-info">
+            <h3>Speed Circuit Pro</h3>
+            <p>
+              Nosso jogo é um simulador de estratégia de corrida em que o
+              jogador escolhe diferentes pneus e estratégias de parada,
+              acompanhando o tempo de cada volta e o desempenho do carro,
+              tomando decisões para alcançar o melhor resultado na corrida.
+            </p>
+            <a href="pages/expotecautomobilismo.html" class="game-button"
+              >Ver Mais</a
+            >
+          </div>
+        </article>
+
+        <article class="game-card">
+          <div class="game-image">⭕</div>
+          <div class="game-info">
+            <h3>Tic-Tac-Toe Master</h3>
+            <p>
+              O clássico jogo da velha reimaginado! Desafie amigos ou enfrente a
+              inteligência artificial em diferentes níveis de dificuldade.
+              Simples de aprender, difícil de dominar. Prove que você é o mestre
+              da estratégia neste duelo de X e O!
+            </p>
+            <a href="pages/tictactoe/index.html" class="game-button"
+              >Ver Mais</a
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato">
+      <h2>Entre em Contato</h2>
+      <div class="section-divider"></div>
+      <div class="contato-container">
+        <div class="contato-info">
+          <h3>Fale Conosco</h3>
+          <p>
+            Tem alguma dúvida, sugestão ou quer saber mais sobre nossos
+            projetos? Adoraríamos ouvir você! Preencha o formulário ao lado ou
+            nos siga nas redes sociais para ficar por dentro de todas as
+            novidades.
+          </p>
+          <p>
+            Estamos sempre abertos a feedback e adoramos conversar com nossa
+            comunidade de jogadores!
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link">🐦 Twitter</a>
+            <a href="#" class="social-link">📸 Instagram</a>
+            <a href="#" class="social-link">▶️ YouTube</a>
+            <a href="#" class="social-link">💬 Discord</a>
+          </div>
+        </div>
+
+        <form>
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" required></textarea>
+          </div>
+          <button type="submit" class="submit-button">Enviar Mensagem</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-about">
+          <h4>NovaPixel Games</h4>
+          <p>
+            Estúdio independente especializado em jogos esportivos que trazem a
+            emoção, competitividade e estratégia dos esportes para o mundo
+            digital.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Links Rápidos</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#jogos">Jogos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Comunidade</h4>
+          <ul>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Discord</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 NovaPixel Games. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+    <script src="scripts/pagesmenu.js"></script>
+  </body>
+</html>

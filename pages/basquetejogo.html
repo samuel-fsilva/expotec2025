@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basquete com Mira Ajustável</title>
+<style>
+  body {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  #gameArea {
+    position: relative;
+    width: 800px;
+    height: 400px;
+    background: #333;
+    border: 2px solid #fff;
+    margin: 30px auto;
+    overflow: hidden;
+  }
+
+  #player {
+    position: absolute;
+    bottom: 30px;
+    left: 50px;
+    width: 40px;
+    height: 80px;
+    background: #ff9800;
+    border-radius: 10px;
+  }
+
+  #ball {
+    position: absolute;
+    bottom: 100px;
+    left: 70px;
+    width: 15px;
+    height: 15px;
+    background: orange;
+    border-radius: 50%;
+    display: none;
+  }
+
+  #hoop {
+    position: absolute;
+    right: 50px;
+    top: 120px;
+    width: 60px;
+    height: 10px;
+    background: red;
+    border-radius: 5px;
+  }
+
+  #aim {
+    position: absolute;
+    left: 120px;
+    width: 20px;
+    height: 2px;
+    background: yellow;
+    transform-origin: left center;
+  }
+
+  button {
+    background: #e65100;
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #ff9800;
+  }
+
+  #score {
+    margin-top: 10px;
+  }
+
+  #controls {
+    margin-top: 20px;
+  }
+
+  input[type=range] {
+    width: 200px;
+  }
+</style>
+</head>
+<body>
+  <h1>🏀 Jogo de Basquete com Mira Ajustável</h1>
+
+  <div id="gameArea">
+    <div id="player"></div>
+    <div id="aim"></div>
+    <div id="ball"></div>
+    <div id="hoop"></div>
+  </div>
+
+  <div id="controls">
+    <label for="aimSpeed">Velocidade da mira:</label>
+    <input type="range" id="aimSpeed" min="0.2" max="20" step="0.1" value="1.5">
+    <span id="speedValue">1.5</span>
+  </div>
+
+  <button id="shootBtn">Arremessar</button>
+  <p id="score">Pontos: 0</p>
+
+<script>
+  const aim = document.getElementById('aim');
+  const ball = document.getElementById('ball');
+  const hoop = document.getElementById('hoop');
+  const shootBtn = document.getElementById('shootBtn');
+  const scoreText = document.getElementById('score');
+  const aimSpeedInput = document.getElementById('aimSpeed');
+  const speedValue = document.getElementById('speedValue');
+
+  let angle = 0;
+  let direction = 1;
+  let score = 0;
+  let aimSpeed = parseFloat(aimSpeedInput.value);
+
+  // Atualiza valor na tela quando o usuário muda o slider
+  aimSpeedInput.addEventListener('input', () => {
+    aimSpeed = parseFloat(aimSpeedInput.value);
+    speedValue.textContent = aimSpeed.toFixed(1);
+  });
+
+  // Movimento automático da mira
+  function moveAim() {
+    angle += direction * aimSpeed;
+    if (angle > 60 || angle < 0) direction *= -1;
+    aim.style.bottom = '100px';
+    aim.style.transform = `rotate(${-angle}deg)`;
+    requestAnimationFrame(moveAim);
+  }
+  moveAim();
+
+  // Ação de arremessar
+  shootBtn.addEventListener('click', () => {
+    const speed = 10;
+    const rad = angle * Math.PI / 180;
+    const velocityX = Math.cos(rad) * speed;
+    const velocityY = Math.sin(rad) * speed;
+
+    let posX = 80;
+    let posY = 100;
+    let time = 0;
+    ball.style.display = 'block';
+
+    function animateShot() {
+      time += 0.1;
+      posX += velocityX;
+      posY += velocityY - (7 * 0.15 * time);
+      ball.style.left = posX + 'px';
+      ball.style.bottom = posY + 'px';
+
+      const hoopRect = hoop.getBoundingClientRect();
+      const ballRect = ball.getBoundingClientRect();
+
+      if (
+        ballRect.right > hoopRect.left &&
+        ballRect.left < hoopRect.right &&
+        ballRect.top < hoopRect.bottom &&
+        ballRect.bottom > hoopRect.top
+      ) {
+        score++;
+        scoreText.textContent = `Pontos: ${score}`;
+        ball.style.display = 'none';
+        return;
+      }
+
+      if (posY < 0 || posX > 800) {
+        ball.style.display = 'none';
+        return;
+      }
+
+      requestAnimationFrame(animateShot);
+    }
+
+    animateShot();
+  });
+</script>
+</body>
+</html>
